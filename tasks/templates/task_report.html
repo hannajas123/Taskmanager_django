@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Task Report</h2>
+<p><strong>Title:</strong> {{ task.title }}</p>
+<p><strong>Assigned To:</strong> {{ task.assigned_to.username }}</p>
+<p><strong>Worked Hours:</strong> {{ task.worked_hours }}</p>
+<p><strong>Completion Report:</strong></p>
+<pre>{{ task.completion_report }}</pre>
+<p><a href="{% url 'tasks:tasks_list' %}">Back to tasks</a></p>
+{% endblock %}

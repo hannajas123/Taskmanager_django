@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Task Manager - Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+            color: #333;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+        header .nav-links a,
+        header form button {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        header .nav-links a:hover,
+        header form button:hover {
+            text-decoration: underline;
+        }
+        main {
+            padding: 20px;
+            min-height: 70vh;
+        }
+        .messages {
+            margin-bottom: 15px;
+        }
+        .messages div {
+            padding: 10px;
+            border-radius: 4px;
+            background: #d4edda;
+            color: #155724;
+            margin-bottom: 5px;
+            border: 1px solid #c3e6cb;
+        }
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Task Management Panel</h1>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                Logged in as <strong>{{ user.username }}</strong> ({{ user.role }}) |
+                <a href="{% url 'tasks:tasks_list' %}">Tasks</a>
+                {% if user.role == 'SUPERADMIN' %}
+                    <a href="{% url 'tasks:users_list' %}">Manage Users</a>
+                {% endif %}
+                <form method="post" action="{% url 'panel:panel_logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% endif %}
+        </div>
+    </header>
+
+    <main>
+        {% for message in messages %}
+            <div class="messages">
+                <div>{{ message }}</div>
+            </div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; Task Manager</p>
+    </footer>
+</body>
+</html>

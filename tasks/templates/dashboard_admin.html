@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Your Users:</p>
+<ul>
+    {% for u in users %}
+        <li>{{ u.username }} ({{ u.email }})</li>
+    {% empty %}
+        <li>No users assigned.</li>
+    {% endfor %}
+</ul>
+
+<p>Your Tasks:</p>
+<ul>
+    {% for t in tasks %}
+        <li>
+            <strong>{{ t.title }}</strong> - assigned to {{ t.assigned_to.username }} - status {{ t.status }}
+            [<a href="{% url 'tasks:task_edit' t.pk %}">Edit</a>]
+            [<a href="{% url 'tasks:task_report' t.pk %}">Report</a>]
+        </li>
+    {% empty %}
+        <li>No tasks.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'tasks:task_create' %}">Create Task</a></p>
+{% endblock %}
